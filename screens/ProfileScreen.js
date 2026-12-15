@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
     marginTop: -18,
   },
   card: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.lg,
@@ -367,7 +367,7 @@ const styles = StyleSheet.create({
   ministryChipText: {
     fontSize: typography.sizes.sm,
     fontWeight: '700',
-    color: colors.blue,
+    color: colors.accent,
   },
   adminButton: {
     backgroundColor: colors.darkBlue,
@@ -382,9 +382,9 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   logoutButton: {
-    backgroundColor: '#FFF0EE',
+    backgroundColor: colors.errorTint,
     borderWidth: 1,
-    borderColor: '#FFD4C9',
+    borderColor: colors.errorBorder,
     borderRadius: borderRadius.md,
     paddingVertical: spacing.md,
     alignItems: 'center',
@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: spacing.lg,

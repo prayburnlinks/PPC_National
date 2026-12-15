@@ -243,7 +243,7 @@ const PrayerWallScreen = () => {
 
       <View style={styles.listContainer}>
         {loading ? (
-          <ActivityIndicator size="large" color={colors.purple} />
+          <ActivityIndicator size="large" color={colors.accent} />
         ) : (
           <FlatList
             data={requests}
@@ -260,11 +260,11 @@ const PrayerWallScreen = () => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  header: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, backgroundColor: colors.white, borderBottomWidth: 1, borderBottomColor: colors.border },
+  header: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border },
   title: { fontSize: typography.sizes.xl, fontWeight: '800', color: colors.textPrimary },
   sub: { fontSize: typography.sizes.xs, color: colors.textSecondary, marginTop: spacing.xs },
   form: { padding: spacing.lg, backgroundColor: 'transparent' },
-  input: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.md, padding: spacing.md, marginBottom: spacing.sm },
+  input: { backgroundColor: colors.surface, color: colors.inputText, borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.md, padding: spacing.md, marginBottom: spacing.sm },
   textArea: { minHeight: 80, textAlignVertical: 'top' },
   scopeRow: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.sm },
   scopeButton: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: borderRadius.full, borderWidth: 1, borderColor: colors.border, backgroundColor: 'transparent' },
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
   submitButtonDisabled: { opacity: 0.6 },
   submitText: { color: colors.white, fontWeight: '700' },
   listContainer: { flex: 1 },
-  requestCard: { backgroundColor: colors.white, marginBottom: spacing.md, borderRadius: borderRadius.md, padding: spacing.md, borderWidth: 1, borderColor: colors.border },
+  requestCard: { backgroundColor: colors.surface, marginBottom: spacing.md, borderRadius: borderRadius.md, padding: spacing.md, borderWidth: 1, borderColor: colors.border },
   requestHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.xs },
   requestTitle: { fontWeight: '700', color: colors.textPrimary },
   requestCount: { color: colors.textSecondary, fontSize: typography.sizes.xs },

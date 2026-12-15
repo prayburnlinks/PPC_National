@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, Image, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
+import { StatusBar, setStatusBarStyle } from 'expo-status-bar';
+import { NavigationContainer, DefaultTheme, createNavigationContainerRef } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { auth } from './firebase-config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { getCurrentUser } from './services/authService';
-import { colors } from './constants/theme';
+import { colors, usesFestiveTheme } from './constants/theme';
+import { watchThemeExpiry } from './utils/themeExpiry';
 import { ROLES, USER_STATUS, NATIONAL_WOMENS_BOARD, NATIONAL_YOUTH_BOARD, NATIONAL_SUNDAY_SCHOOL_BOARD } from './constants/config';
 import { UserContext } from './context/UserContext';
 import { NotificationsProvider, useNotifications } from './context/NotificationsContext';
@@ -42,18 +44,45 @@ const Tab = createBottomTabNavigator();
 // Lets the notification toast navigate from outside the navigator tree.
 const navigationRef = createNavigationContainerRef();
 
+// React Navigation paints its own grey behind screens (visible as a flash while
+// screens slide), so the festive theme tells it to use white. Undefined keeps
+// the library default, i.e. the original theme is untouched.
+const navigationTheme = usesFestiveTheme
+  ? {
+      ...DefaultTheme,
+      colors: {
+        ...DefaultTheme.colors,
+        primary: colors.accent,
+        background: colors.background,
+        card: colors.surface,
+        text: colors.textPrimary,
+        border: colors.border,
+        notification: colors.red,
+      },
+    }
+  : undefined;
+
+// Most festive screens open with an evergreen header, so the status bar draws
+// white. These open on a white area instead and need dark content.
+const WHITE_TOP_SCREENS = new Set(['PrayerWall', 'SignIn', 'Register']);
+
+const syncStatusBar = () => {
+  if (!usesFestiveTheme) return;
+  setStatusBarStyle(WHITE_TOP_SCREENS.has(navigationRef.getCurrentRoute()?.name) ? 'dark' : 'light');
+};
+
 const TAB_ICONS = { Home: '🏠', Media: '📺', Giving: '💝', Districts: '🗺', PrayerWall: '🙏', Profile: '👤', SignIn: '🔑' };
 
 const tabBarScreenOptions = (insets) => ({ route }) => ({
   headerShown: false,
-  tabBarActiveTintColor: colors.blue,
+  tabBarActiveTintColor: colors.accent,
   tabBarInactiveTintColor: colors.textSecondary,
   tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
   tabBarBadgeStyle: { backgroundColor: colors.red, color: colors.white, fontSize: 11, fontWeight: '800' },
   tabBarStyle: {
     borderTopWidth: 1,
-    borderTopColor: colors.border,
-    backgroundColor: colors.white,
+    borderTopColor: colors.tabBarBorder,
+    backgroundColor: colors.tabBar,
     paddingBottom: insets.bottom || 8,
     paddingTop: 8,
     height: 60 + (insets.bottom || 0),
@@ -142,12 +171,18 @@ export default function App() {
     return unsubscribe;
   }, []);
 
+  // The theme is chosen once per launch. When the festive period ends while the
+  // app sits in the background, reload on return so the original theme comes
+  // back by itself instead of waiting for the OS to close the app.
+  useEffect(() => watchThemeExpiry(), []);
+
   const handleLogin = useCallback((userData) => setUser(userData), []);
   const handleLogout = useCallback(() => setUser(null), []);
 
   if (loading) {
     return (
       <View style={styles.splash}>
+        {usesFestiveTheme && <StatusBar style="light" />}
         <Image source={require('./assets/splash.png')} style={styles.splashCoin} resizeMode="contain" accessibilityLabel="PPC emblem" />
         <ActivityIndicator size="small" color={colors.white} style={{ marginTop: -24 }} />
       </View>
@@ -156,9 +191,15 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
+      {usesFestiveTheme && <StatusBar style="light" />}
       <UserContext.Provider value={{ user, onLogin: handleLogin, onLogout: handleLogout }}>
         <NotificationsProvider>
-          <NavigationContainer ref={navigationRef}>
+          <NavigationContainer
+            ref={navigationRef}
+            theme={navigationTheme}
+            onReady={syncStatusBar}
+            onStateChange={syncStatusBar}
+          >
             <Stack.Navigator screenOptions={{ headerShown: false }}>
               {user && user.role !== ROLES.VISITOR && (
                 <Stack.Screen name="Tabs" component={AppTabs} />
@@ -216,7 +257,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.darkBlue,
+    backgroundColor: colors.splash,
   },
   splashCoin: { width: 320, height: 320 },
 });

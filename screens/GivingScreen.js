@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
   },
   fundCard: {
     width: '48%',
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderWidth: 1.5,
     borderColor: colors.border,
     borderRadius: borderRadius.md,
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   fundCardSelected: {
-    borderColor: colors.lightBlue,
+    borderColor: colors.accent,
     backgroundColor: colors.surfaceLight,
   },
   fundIcon: {
@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   },
   amountButton: {
     width: '31%',
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderWidth: 1.5,
     borderColor: colors.border,
     borderRadius: borderRadius.md,
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   amountButtonSelected: {
-    borderColor: colors.lightBlue,
+    borderColor: colors.accent,
     backgroundColor: colors.surfaceLight,
   },
   amountButtonText: {
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   amountButtonTextSelected: {
-    color: colors.blue,
+    color: colors.accent,
   },
   customAmountInput: {
     borderWidth: 1,
@@ -345,9 +345,9 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   methodCard: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderWidth: 1.5,
-    borderColor: colors.lightBlue,
+    borderColor: colors.accent,
     borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.md,
@@ -384,7 +384,7 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: borderRadius.full,
     borderWidth: 2,
-    borderColor: colors.lightBlue,
+    borderColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: borderRadius.xl,
     borderTopRightRadius: borderRadius.xl,
     paddingHorizontal: spacing.lg,
@@ -475,7 +475,7 @@ const styles = StyleSheet.create({
   copyButtonText: {
     fontSize: typography.sizes.xs,
     fontWeight: '700',
-    color: colors.blue,
+    color: colors.accent,
   },
   referenceInfo: {
     backgroundColor: colors.surfaceLight,

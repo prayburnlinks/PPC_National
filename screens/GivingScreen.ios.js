@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   },
   fundCard: {
     width: '48%',
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderWidth: 1.5,
     borderColor: colors.border,
     borderRadius: borderRadius.md,

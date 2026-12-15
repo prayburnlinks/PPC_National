@@ -94,7 +94,7 @@ const StoreScreen = ({ navigation }) => {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : items.length === 0 ? (
         <View style={styles.emptyContainer}>
@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
   },
   itemCard: {
     width: '48%',
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     padding: spacing.md,
     marginBottom: spacing.md,
@@ -303,11 +303,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceLight,
   },
   itemName: { fontSize: typography.sizes.sm, fontWeight: '700', color: colors.textPrimary, marginBottom: 2 },
-  itemPrice: { fontSize: typography.sizes.sm, fontWeight: '700', color: colors.blue },
+  itemPrice: { fontSize: typography.sizes.sm, fontWeight: '700', color: colors.accent },
   // Modal
   modalOverlay: { flex: 1, backgroundColor: 'rgba(10,31,68,0.6)', justifyContent: 'flex-end' },
   modalContent: {
-    backgroundColor: colors.white, borderTopLeftRadius: 24, borderTopRightRadius: 24,
+    backgroundColor: colors.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24,
     paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.lg,
     maxHeight: '90%',
   },
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg, backgroundColor: colors.surfaceLight,
   },
   modalTitle: { fontSize: typography.sizes.xxl, fontWeight: '800', color: colors.textPrimary },
-  modalPrice: { fontSize: typography.sizes.lg, fontWeight: '700', color: colors.blue, marginTop: spacing.xs, marginBottom: spacing.md },
+  modalPrice: { fontSize: typography.sizes.lg, fontWeight: '700', color: colors.accent, marginTop: spacing.xs, marginBottom: spacing.md },
   modalDescription: { fontSize: typography.sizes.sm, color: colors.textSecondary, lineHeight: 22, marginBottom: spacing.lg },
   sectionLabel: {
     fontSize: typography.sizes.xs, fontWeight: '700', color: colors.textSecondary,
@@ -364,9 +364,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceLight, borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.sm, paddingVertical: 2,
   },
-  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   referenceRow: { borderBottomWidth: 0 },
-  referenceValue: { color: colors.blue },
+  referenceValue: { color: colors.accent },
   popHint: { fontSize: typography.sizes.xs, color: colors.textSecondary, marginTop: spacing.md, marginBottom: spacing.md },
   popUploadBtn: { backgroundColor: colors.blue, borderRadius: borderRadius.md, paddingVertical: spacing.md, alignItems: 'center' },
   popUploadBtnText: { color: colors.white, fontSize: typography.sizes.sm, fontWeight: '600' },

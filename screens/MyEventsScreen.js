@@ -30,11 +30,11 @@ const CATEGORY_COLORS = {
 };
 
 const STATUS_STYLES = {
-  awaiting_payment: { bg: '#FFFBEB', color: colors.gold, label: 'Awaiting Payment' },
-  payment_submitted: { bg: '#FFFBEB', color: colors.gold, label: 'Under Review' },
-  approved: { bg: '#F0FBF6', color: colors.green, label: 'Registered & Paid' },
-  confirmed: { bg: '#F0FBF6', color: colors.green, label: 'Registered' },
-  rejected: { bg: '#FFF0EE', color: colors.red, label: 'Payment Rejected' },
+  awaiting_payment: { bg: colors.warningTint, color: colors.gold, label: 'Awaiting Payment' },
+  payment_submitted: { bg: colors.warningTint, color: colors.gold, label: 'Under Review' },
+  approved: { bg: colors.successTint, color: colors.green, label: 'Registered & Paid' },
+  confirmed: { bg: colors.successTint, color: colors.green, label: 'Registered' },
+  rejected: { bg: colors.errorTint, color: colors.red, label: 'Payment Rejected' },
 };
 
 const MyEventsScreen = ({ navigation }) => {
@@ -93,7 +93,7 @@ const MyEventsScreen = ({ navigation }) => {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : events.length === 0 ? (
         <View style={styles.emptyContainer}>
@@ -121,7 +121,7 @@ const MyEventsScreen = ({ navigation }) => {
                 </View>
                 <View style={styles.eventInfo}>
                   <View style={[styles.categoryTag, { backgroundColor: catColor + '22' }]}>
-                    <Text style={[styles.categoryTagText, { color: catColor }]}>{event.category}</Text>
+                    <Text style={[styles.categoryTagText, { color: colors.categoryText ?? catColor }]}>{event.category}</Text>
                   </View>
                   <Text style={styles.eventName}>{event.name}</Text>
                   <Text style={styles.eventVenue}>📍 {event.venue}</Text>
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
   browseButtonText: { color: colors.white, fontSize: typography.sizes.sm, fontWeight: '700' },
   list: { padding: spacing.lg },
   eventCard: {
-    backgroundColor: colors.white, borderRadius: borderRadius.lg,
+    backgroundColor: colors.surface, borderRadius: borderRadius.lg,
     paddingHorizontal: spacing.md, paddingVertical: spacing.lg,
     marginBottom: spacing.md,
     flexDirection: 'row', alignItems: 'flex-start',
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceLight, borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.sm, paddingVertical: 2,
   },
-  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   uploadBtn: {
     backgroundColor: colors.blue, borderRadius: borderRadius.md,
     paddingVertical: spacing.sm, alignItems: 'center', marginTop: spacing.sm,

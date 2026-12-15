@@ -14,12 +14,14 @@ import {
   Image,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { colors, spacing, borderRadius, typography } from '../constants/theme';
+import { colors, spacing, borderRadius, typography, usesFestiveTheme } from '../constants/theme';
 import { getUpcomingEvents, getLiveStatus } from '../services/firestoreService';
 import { useUser } from '../context/UserContext';
 import { useNotifications } from '../context/NotificationsContext';
 import NotificationBadge from '../components/NotificationBadge';
 import UnreadBanner from '../components/UnreadBanner';
+import ChristmasTree from '../components/ChristmasTree';
+import Snowfall from '../components/Snowfall';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DISTRICTS, CONGREGATIONS, ROLES } from '../constants/config';
 import appConfig from '../app.json';
@@ -108,20 +110,29 @@ const HomeScreen = ({ navigation }) => {
             <NotificationBadge count={unreadCount} pulse />
           </TouchableOpacity>
         </View>
-        <Text style={styles.greeting}>{getGreeting()}, beloved</Text>
-        <Text style={styles.greetingName}>{user?.name || 'Member'} 🙌</Text>
-        <View style={styles.headerBadges}>
-          <View style={styles.districtChip}>
-            <Text style={styles.districtText}>📍 {user?.district ? `${user.district} District` : 'District'}</Text>
+        <View style={styles.greetingRow}>
+          <View style={styles.greetingText}>
+            <Text style={styles.greeting}>{getGreeting()}, beloved</Text>
+            <Text style={styles.greetingName}>{user?.name || 'Member'} 🙌</Text>
+            <View style={styles.headerBadges}>
+              <View style={styles.districtChip}>
+                <Text style={styles.districtText}>📍 {user?.district ? `${user.district} District` : 'District'}</Text>
+              </View>
+              {/* The festive header drops the version chip; it returns with the normal theme. */}
+              {!usesFestiveTheme && (
+                <View style={styles.releaseChip}>
+                  <Text style={styles.releaseChipText}>Current release</Text>
+                  <Text style={styles.releaseChipVersion}>v{appVersion}</Text>
+                </View>
+              )}
+            </View>
           </View>
-          <View style={styles.releaseChip}>
-            <Text style={styles.releaseChipText}>Current release</Text>
-            <Text style={styles.releaseChipVersion}>v{appVersion}</Text>
-          </View>
+          {usesFestiveTheme && <ChristmasTree style={styles.tree} />}
         </View>
         <View style={styles.unreadBannerWrap}>
           <UnreadBanner count={unreadCount} latest={latestUnread} onPress={openNotifications} />
         </View>
+        {usesFestiveTheme && <Snowfall />}
       </View>
 
       <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -222,7 +233,7 @@ const HomeScreen = ({ navigation }) => {
           </View>
 
           {loading ? (
-            <ActivityIndicator size="large" color={colors.purple} />
+            <ActivityIndicator size="large" color={colors.accent} />
           ) : events.length === 0 ? (
             <Text style={styles.emptyText}>No upcoming events</Text>
           ) : (
@@ -316,6 +327,16 @@ const styles = StyleSheet.create({
   },
   unreadBannerWrap: {
     marginTop: spacing.lg,
+  },
+  greetingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  greetingText: {
+    flex: 1,
+  },
+  tree: {
+    marginLeft: spacing.md,
   },
   greeting: {
     color: 'rgba(255, 255, 255, 0.55)',
@@ -436,7 +457,7 @@ const styles = StyleSheet.create({
   },
   seeAllButton: {
     fontSize: typography.sizes.sm,
-    color: colors.lightPurple,
+    color: colors.accent,
     fontWeight: '600',
   },
   liveCard: {
@@ -509,7 +530,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.orangeRed,
   },
   quickCardWhite: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -538,7 +559,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   eventCard: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.md,
     padding: spacing.md,
     flexDirection: 'row',
@@ -586,7 +607,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   eventTagText: {
-    color: colors.purple,
+    color: colors.accent,
     fontSize: typography.sizes.sm,
     fontWeight: '700',
   },

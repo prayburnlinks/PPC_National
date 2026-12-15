@@ -152,7 +152,7 @@ const RegisterAttendeeScreen = ({ navigation, route }) => {
 
       {loading ? (
         <View style={styles.centered}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : !event ? (
         <View style={styles.centered}>
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
   emptyText: { fontSize: typography.sizes.sm, color: colors.textSecondary, textAlign: 'center' },
   content: { padding: spacing.lg },
   eventCard: {
-    backgroundColor: colors.white, borderRadius: borderRadius.lg,
+    backgroundColor: colors.surface, borderRadius: borderRadius.lg,
     padding: spacing.md, marginBottom: spacing.lg,
     borderWidth: 1, borderColor: colors.border,
   },
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md, paddingVertical: spacing.md,
     fontSize: typography.sizes.sm, color: colors.textPrimary,
-    marginBottom: spacing.lg, backgroundColor: colors.white,
+    marginBottom: spacing.lg, backgroundColor: colors.surface,
   },
   fixedValue: {
     borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.md,
@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.lg },
   chip: {
     borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.full,
-    paddingHorizontal: spacing.md, paddingVertical: spacing.sm, backgroundColor: colors.white,
+    paddingHorizontal: spacing.md, paddingVertical: spacing.sm, backgroundColor: colors.surface,
   },
   chipSelected: { backgroundColor: colors.blue, borderColor: colors.blue },
   chipText: { fontSize: typography.sizes.sm, fontWeight: '600', color: colors.textPrimary },
@@ -366,12 +366,12 @@ const styles = StyleSheet.create({
   bankValue: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.textPrimary },
   bankValueRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   copyButton: {
-    backgroundColor: colors.white, borderRadius: borderRadius.sm,
+    backgroundColor: colors.surface, borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.sm, paddingVertical: 2,
   },
-  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   referenceRow: { borderBottomWidth: 0 },
-  referenceValue: { color: colors.blue },
+  referenceValue: { color: colors.accent },
   registerButton: {
     backgroundColor: colors.blue, borderRadius: borderRadius.md,
     paddingVertical: spacing.md, alignItems: 'center',
