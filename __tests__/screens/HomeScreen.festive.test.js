@@ -69,7 +69,7 @@ describe('HomeScreen festive header', () => {
     expect(getByTestId('snowfall', { includeHiddenElements: true })).toBeTruthy();
   });
 
-  it('does not show the version chip', async () => {
+  it('has no version chip in the festive header either', async () => {
     const { getByText, queryByText } = renderHome();
     await waitFor(() => expect(getByText(/Prayburn/)).toBeTruthy());
 

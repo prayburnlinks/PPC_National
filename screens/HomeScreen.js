@@ -24,7 +24,6 @@ import ChristmasTree from '../components/ChristmasTree';
 import Snowfall from '../components/Snowfall';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DISTRICTS, CONGREGATIONS, ROLES } from '../constants/config';
-import appConfig from '../app.json';
 
 const getGreeting = () => {
   const hour = new Date().getHours();
@@ -32,8 +31,6 @@ const getGreeting = () => {
   if (hour < 18) return 'Good afternoon';
   return 'Good evening';
 };
-
-const appVersion = appConfig?.expo?.version || '1.0.0';
 
 const HomeScreen = ({ navigation }) => {
   const { user } = useUser();
@@ -118,13 +115,6 @@ const HomeScreen = ({ navigation }) => {
               <View style={styles.districtChip}>
                 <Text style={styles.districtText}>📍 {user?.district ? `${user.district} District` : 'District'}</Text>
               </View>
-              {/* The festive header drops the version chip; it returns with the normal theme. */}
-              {!usesFestiveTheme && (
-                <View style={styles.releaseChip}>
-                  <Text style={styles.releaseChipText}>Current release</Text>
-                  <Text style={styles.releaseChipVersion}>v{appVersion}</Text>
-                </View>
-              )}
             </View>
           </View>
           {usesFestiveTheme && <ChristmasTree style={styles.tree} />}
@@ -369,27 +359,6 @@ const styles = StyleSheet.create({
     color: colors.gold,
     fontSize: typography.sizes.sm,
     fontWeight: '600',
-  },
-  releaseChip: {
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-    borderRadius: borderRadius.full,
-    paddingVertical: spacing.xs,
-    paddingHorizontal: spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-  },
-  releaseChipText: {
-    color: colors.white,
-    fontSize: typography.sizes.sm,
-    fontWeight: '600',
-  },
-  releaseChipVersion: {
-    color: colors.gold,
-    fontSize: typography.sizes.sm,
-    fontWeight: '700',
   },
   ticker: {
     backgroundColor: colors.orangeRed,
