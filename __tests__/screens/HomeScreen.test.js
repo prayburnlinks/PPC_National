@@ -5,6 +5,13 @@ import { UserContext } from '../../context/UserContext';
 import { NotificationsContext } from '../../context/NotificationsContext';
 import { DISTRICTS, CONGREGATIONS } from '../../constants/config';
 
+// These tests describe the normal Home header. The festive header (tree, snow,
+// no version chip) has its own file, so neither depends on today's date.
+jest.mock('../../constants/theme', () => ({
+  ...jest.requireActual('../../constants/theme'),
+  usesFestiveTheme: false,
+}));
+
 jest.mock('../../services/firestoreService', () => ({
   getUpcomingEvents: jest.fn(),
   getLiveStatus: jest.fn(),
@@ -68,11 +75,11 @@ describe('HomeScreen rendering', () => {
     });
   });
 
-  it('shows the current release presentation badge', async () => {
-    const { getByText } = renderHome();
-    await waitFor(() => {
-      expect(getByText(/Current release/i)).toBeTruthy();
-    });
+  it('does not show a release/version chip in the header', async () => {
+    const { getByText, queryByText } = renderHome();
+    await waitFor(() => expect(getByText('Watch')).toBeTruthy());
+    expect(queryByText(/Current release/i)).toBeNull();
+    expect(queryByText(/^v\d+\.\d+\.\d+$/)).toBeNull();
   });
 });
 

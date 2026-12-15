@@ -21,11 +21,11 @@ import {
 } from '../services/eventRegistrationService';
 
 const STATUS_STYLES = {
-  awaiting_payment: { bg: '#FFFBEB', color: colors.gold, label: 'Awaiting Payment' },
-  payment_submitted: { bg: '#FFFBEB', color: colors.gold, label: 'Under Review' },
-  approved: { bg: '#F0FBF6', color: colors.green, label: 'Registered & Paid' },
-  confirmed: { bg: '#F0FBF6', color: colors.green, label: 'Registered' },
-  rejected: { bg: '#FFF0EE', color: colors.red, label: 'Payment Rejected' },
+  awaiting_payment: { bg: colors.warningTint, color: colors.gold, label: 'Awaiting Payment' },
+  payment_submitted: { bg: colors.warningTint, color: colors.gold, label: 'Under Review' },
+  approved: { bg: colors.successTint, color: colors.green, label: 'Registered & Paid' },
+  confirmed: { bg: colors.successTint, color: colors.green, label: 'Registered' },
+  rejected: { bg: colors.errorTint, color: colors.red, label: 'Payment Rejected' },
 };
 
 // Only registrations nobody has paid for, or sent proof of payment for, can be
@@ -110,7 +110,7 @@ const MyAttendeesScreen = ({ navigation }) => {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : attendees.length === 0 ? (
         <View style={styles.emptyContainer}>
@@ -244,13 +244,13 @@ const styles = StyleSheet.create({
   },
   addButtonText: { color: colors.white, fontSize: typography.sizes.sm, fontWeight: '700' },
   card: {
-    backgroundColor: colors.white, borderRadius: borderRadius.lg,
+    backgroundColor: colors.surface, borderRadius: borderRadius.lg,
     padding: spacing.md, marginBottom: spacing.md,
     borderWidth: 1, borderColor: colors.border,
   },
   cardPast: { opacity: 0.6 },
   name: { fontSize: typography.sizes.md, fontWeight: '700', color: colors.textPrimary, marginBottom: 2 },
-  eventName: { fontSize: typography.sizes.sm, fontWeight: '700', color: colors.blue, marginTop: spacing.xs, marginBottom: 2 },
+  eventName: { fontSize: typography.sizes.sm, fontWeight: '700', color: colors.accent, marginTop: spacing.xs, marginBottom: 2 },
   meta: { fontSize: typography.sizes.xs, color: colors.textSecondary, marginTop: 2 },
   statusBadge: {
     borderRadius: borderRadius.full, paddingHorizontal: spacing.sm, paddingVertical: 2,
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceLight, borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.sm, paddingVertical: 2,
   },
-  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   uploadBtn: {
     backgroundColor: colors.blue, borderRadius: borderRadius.md,
     paddingVertical: spacing.sm, alignItems: 'center', marginTop: spacing.md,

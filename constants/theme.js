@@ -3,7 +3,7 @@
  * Pentecostal Protestant Church app color scheme and typography
  */
 
-export const colors = {
+export const originalColors = {
   // Primary Colors - PPC Branding (Blue, White, Red)
   darkBlue: '#0A1F44',        // Deep navy blue
   blue: '#1A3A8F',            // Main blue
@@ -42,7 +42,98 @@ export const colors = {
   lightPurple: '#2D5BE3',
   darkPurple: '#0A1F44',
   orangeRed: '#CC1E1E',
+
+  // Roles that a single colour cannot serve in every theme. A theme can make
+  // `blue` a button fill and `accent` the colour of highlighted text, borders
+  // and icons, or make `surface` a dark card while `white` stays white.
+  accent: '#1A3A8F',          // Highlighted text / outlines / active tab
+  tabBar: '#FFFFFF',
+  tabBarBorder: '#D0D9EE',
+  splash: '#0A1F44',          // Must match the native splash baked into the binary
+  successTint: '#F0FBF6',     // Pale status banners and chips
+  warningTint: '#FFFBEB',
+  pendingTint: '#FFF4D6',
+  pendingText: '#8A5A00',
+  errorTint: '#FFF0EE',
+  errorBorder: '#FFD4C9',
+  categoryText: null,         // null = event tags are written in their own category colour
+  roleAll: '#0A1F44',         // Admin role chips: text AND the fill behind white text
+  roleMember: '#4A5878',
+  inputText: '#000000',       // TextInputs that never set a colour fall back to platform black
 };
+
+// Temporary festive theme (Dec 2026): white screens, evergreen headers and
+// buttons, a gold tab-bar line, with the tree and snow on the Home header.
+// Every key of originalColors must be present here; the tests enforce it.
+export const festiveColors = {
+  // Primary colors. `blue` fills the primary buttons (white text on it reads at
+  // 5.3:1) and `accent` colours highlighted text and outlines on white; both are
+  // evergreen, because gold is too pale to read as text on white (2.4:1).
+  darkBlue: '#14402E',        // Evergreen headers
+  blue: '#1F7A4D',
+  lightBlue: '#A8324A',       // Cranberry: carries white text (Worship events)
+  red: '#CC1E1E',
+  darkRed: '#8B0000',
+  white: '#FFFFFF',
+
+  darkGreen: '#1A7A4A',
+  green: '#2EAD6F',
+  gold: '#D4A017',
+
+  background: '#FFFFFF',
+  surface: '#FFFFFF',
+  surfaceLight: '#EEF5F0',
+  border: '#CADBCF',
+  textPrimary: '#10291D',
+  textSecondary: '#4A6355',
+  textTertiary: '#6B8076',
+  placeholder: '#9AAAA0',
+
+  success: '#2EAD6F',
+  error: '#CC1E1E',
+  warning: '#D4A017',
+  info: '#1F7A4D',
+
+  overlayDark: 'rgba(8, 30, 20, 0.7)',
+  overlayLight: 'rgba(255, 255, 255, 0.1)',
+
+  purple: '#1F7A4D',
+  lightPurple: '#A8324A',
+  darkPurple: '#14402E',
+  orangeRed: '#CC1E1E',
+
+  accent: '#1F7A4D',
+  tabBar: '#FFFFFF',
+  tabBarBorder: '#D4A017',
+  splash: '#0A1F44',
+  successTint: '#F0FBF6',
+  warningTint: '#FFFBEB',
+  pendingTint: '#FFF4D6',
+  pendingText: '#8A5A00',
+  errorTint: '#FFF0EE',
+  errorBorder: '#FFD4C9',
+  categoryText: null,         // category colours read fine as text on white
+  roleAll: '#14402E',         // Admin role chips: text AND the fill behind white text
+  roleMember: '#4A6355',
+  inputText: '#10291D',
+};
+
+// Local midnight at the start of 1 January 2027: the festive theme ends here
+// and the original theme is back, with no new release needed.
+// Built from numbers, not a date string, so every JS engine reads it as local time.
+export const FESTIVE_THEME_END = new Date(2027, 0, 1, 0, 0, 0, 0);
+
+export const isFestiveThemeActive = (now = new Date()) =>
+  now.getTime() < FESTIVE_THEME_END.getTime();
+
+export const getColorsForDate = (now = new Date()) =>
+  isFestiveThemeActive(now) ? festiveColors : originalColors;
+
+// Chosen once per app launch. StyleSheets are built from it at import time, so
+// a running app cannot change theme; App.js reloads when it returns to the
+// foreground after the end date (see usesFestiveTheme).
+export const colors = getColorsForDate();
+export const usesFestiveTheme = colors === festiveColors;
 
 export const typography = {
   // Font families (using system fonts)

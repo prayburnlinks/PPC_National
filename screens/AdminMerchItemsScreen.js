@@ -213,7 +213,7 @@ const AdminMerchItemsScreen = ({ navigation }) => {
         </ScrollView>
       ) : loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : (
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
@@ -239,7 +239,7 @@ const AdminMerchItemsScreen = ({ navigation }) => {
                       <Text style={styles.editLink}>Edit</Text>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={() => togglePublished(item)}>
-                      <View style={[styles.statusBadge, { backgroundColor: item.published ? '#F0FBF6' : '#FFF0EE' }]}>
+                      <View style={[styles.statusBadge, { backgroundColor: item.published ? colors.successTint : colors.errorTint }]}>
                         <Text style={[styles.statusBadgeText, { color: item.published ? colors.green : colors.red }]}>
                           {item.published ? 'Published' : 'Unpublished'}
                         </Text>
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontSize: typography.sizes.lg, fontWeight: '700', color: colors.textPrimary, marginBottom: spacing.sm },
   emptyText: { fontSize: typography.sizes.sm, color: colors.textSecondary, textAlign: 'center' },
   itemCard: {
-    backgroundColor: colors.white, borderRadius: borderRadius.lg,
+    backgroundColor: colors.surface, borderRadius: borderRadius.lg,
     padding: spacing.md, marginBottom: spacing.md,
     flexDirection: 'row', alignItems: 'center', gap: spacing.md,
     borderWidth: 1, borderColor: colors.border,
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
   itemName: { fontSize: typography.sizes.sm, fontWeight: '700', color: colors.textPrimary, marginBottom: 2 },
   itemPrice: { fontSize: typography.sizes.sm, color: colors.textSecondary, marginBottom: spacing.sm },
   itemActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  editLink: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  editLink: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   statusBadge: { borderRadius: borderRadius.full, paddingHorizontal: spacing.sm, paddingVertical: 2 },
   statusBadgeText: { fontSize: typography.sizes.xs, fontWeight: '700' },
   // Form
@@ -312,14 +312,14 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md, paddingVertical: spacing.md,
     fontSize: typography.sizes.sm, color: colors.textPrimary,
-    marginBottom: spacing.lg, backgroundColor: colors.white,
+    marginBottom: spacing.lg, backgroundColor: colors.surface,
   },
   textArea: { minHeight: 80, textAlignVertical: 'top' },
   checkboxRow: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.lg, gap: spacing.sm },
   checkbox: {
     width: 22, height: 22, borderRadius: borderRadius.sm,
     borderWidth: 1, borderColor: colors.border,
-    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.white,
+    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface,
   },
   checkboxChecked: { backgroundColor: colors.blue, borderColor: colors.blue },
   checkboxTick: { color: colors.white, fontSize: typography.sizes.sm, fontWeight: '700' },

@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   linkInput: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: borderRadius.md,
@@ -771,7 +771,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   featuredCard: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     padding: spacing.md,
     flexDirection: 'row',
@@ -840,7 +840,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: borderRadius.full,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.red,
     alignItems: 'center',
@@ -853,7 +853,7 @@ const styles = StyleSheet.create({
   },
   addVideoButton: {
     borderWidth: 1,
-    borderColor: colors.blue,
+    borderColor: colors.accent,
     borderStyle: 'dashed',
     borderRadius: borderRadius.lg,
     paddingVertical: spacing.md,
@@ -861,12 +861,12 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   addVideoButtonText: {
-    color: colors.blue,
+    color: colors.accent,
     fontWeight: '700',
     fontSize: typography.sizes.base,
   },
   addVideoForm: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     borderWidth: 1,
     borderColor: colors.border,
