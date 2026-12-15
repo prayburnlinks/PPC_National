@@ -71,11 +71,11 @@ describe('HomeScreen rendering', () => {
     });
   });
 
-  it('shows the current release presentation badge', async () => {
-    const { getByText } = renderHome();
-    await waitFor(() => {
-      expect(getByText(/Current release/i)).toBeTruthy();
-    });
+  it('does not show a release/version chip in the header', async () => {
+    const { getByText, queryByText } = renderHome();
+    await waitFor(() => expect(getByText('Watch')).toBeTruthy());
+    expect(queryByText(/Current release/i)).toBeNull();
+    expect(queryByText(/^v\d+\.\d+\.\d+$/)).toBeNull();
   });
 });
 
