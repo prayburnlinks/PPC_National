@@ -464,14 +464,14 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: borderRadius.full,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: spacing.md,
   },
   backButtonText: {
     fontSize: typography.sizes.xl,
-    color: colors.blue,
+    color: colors.accent,
   },
   headerTitle: {
     flex: 1,
@@ -495,7 +495,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.purple,
   },
   stepContainer: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     padding: spacing.lg,
     marginBottom: spacing.lg,
@@ -553,10 +553,10 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.md,
     padding: spacing.md,
     marginBottom: spacing.md,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   roleCardSelected: {
-    borderColor: colors.purple,
+    borderColor: colors.accent,
     backgroundColor: colors.surfaceLight,
   },
   roleCardContent: {
@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
   roleInfoTitle: {
     fontSize: typography.sizes.sm,
     fontWeight: '700',
-    color: colors.purple,
+    color: colors.accent,
     marginBottom: spacing.sm,
   },
   roleInfoText: {
@@ -657,7 +657,7 @@ const styles = StyleSheet.create({
     marginTop: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   termsCheckboxChecked: {
     borderColor: colors.blue,
@@ -711,7 +711,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: borderRadius.lg,
     borderTopRightRadius: borderRadius.lg,
     maxHeight: '70%',

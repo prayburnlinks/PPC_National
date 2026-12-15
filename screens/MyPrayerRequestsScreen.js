@@ -44,7 +44,7 @@ const MyPrayerRequestsScreen = ({ navigation }) => {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : requests.length === 0 ? (
         <View style={styles.emptyContainer}>
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   browseButtonText: { color: colors.white, fontSize: typography.sizes.sm, fontWeight: '700' },
   list: { padding: spacing.lg },
   requestCard: {
-    backgroundColor: colors.white, marginBottom: spacing.md, borderRadius: borderRadius.md,
+    backgroundColor: colors.surface, marginBottom: spacing.md, borderRadius: borderRadius.md,
     padding: spacing.md, borderWidth: 1, borderColor: colors.border,
   },
   requestHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.xs, gap: spacing.sm },

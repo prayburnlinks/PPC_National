@@ -148,7 +148,7 @@ const EventsScreen = ({ navigation }) => {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
           <Text style={styles.loadingText}>Loading events...</Text>
         </View>
       ) : events.length === 0 ? (
@@ -180,7 +180,7 @@ const EventsScreen = ({ navigation }) => {
                 <View style={styles.eventInfo}>
                   <View style={styles.eventTopRow}>
                     <View style={[styles.categoryTag, { backgroundColor: catColor + '22' }]}>
-                      <Text style={[styles.categoryTagText, { color: catColor }]}>{event.category}</Text>
+                      <Text style={[styles.categoryTagText, { color: colors.categoryText ?? catColor }]}>{event.category}</Text>
                     </View>
                     {event.registrationFee > 0 && (
                       <View style={styles.feeTag}>
@@ -238,7 +238,7 @@ const EventsScreen = ({ navigation }) => {
                 {/* Category + fee */}
                 <View style={styles.modalTagRow}>
                   <View style={[styles.categoryTag, { backgroundColor: (CATEGORY_COLORS[selectedEvent.category] || colors.blue) + '22' }]}>
-                    <Text style={[styles.categoryTagText, { color: CATEGORY_COLORS[selectedEvent.category] || colors.blue }]}>
+                    <Text style={[styles.categoryTagText, { color: colors.categoryText ?? (CATEGORY_COLORS[selectedEvent.category] || colors.blue) }]}>
                       {selectedEvent.category}
                     </Text>
                   </View>
@@ -412,7 +412,7 @@ const styles = StyleSheet.create({
   emptyText: { fontSize: typography.sizes.base, color: colors.textSecondary, textAlign: 'center' },
   list: { padding: spacing.lg },
   eventCard: {
-    backgroundColor: colors.white, borderRadius: borderRadius.lg,
+    backgroundColor: colors.surface, borderRadius: borderRadius.lg,
     paddingHorizontal: spacing.md, paddingVertical: spacing.lg,
     marginBottom: spacing.md,
     flexDirection: 'row', alignItems: 'flex-start',
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
   // Modal
   modalOverlay: { flex: 1, backgroundColor: 'rgba(10,31,68,0.6)', justifyContent: 'flex-end' },
   modalContent: {
-    backgroundColor: colors.white, borderTopLeftRadius: 24, borderTopRightRadius: 24,
+    backgroundColor: colors.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24,
     paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.lg,
     maxHeight: '90%',
   },
@@ -497,29 +497,29 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceLight, borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.sm, paddingVertical: 2,
   },
-  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   referenceRow: { borderBottomWidth: 0 },
-  referenceValue: { color: colors.blue },
+  referenceValue: { color: colors.accent },
   registeredConfirm: {
     backgroundColor: colors.green + '18', borderRadius: borderRadius.md,
     padding: spacing.md, alignItems: 'center', marginTop: spacing.lg,
   },
   registeredConfirmText: { color: colors.green, fontWeight: '700', fontSize: typography.sizes.sm },
   // Registered but not in yet (payment owed, under review, or rejected).
-  pendingConfirm: { backgroundColor: '#FFF4D6' },
-  pendingConfirmText: { color: '#8A5A00', textAlign: 'center' },
-  rejectedConfirm: { backgroundColor: '#FFF0EE' },
+  pendingConfirm: { backgroundColor: colors.pendingTint },
+  pendingConfirmText: { color: colors.pendingText, textAlign: 'center' },
+  rejectedConfirm: { backgroundColor: colors.errorTint },
   rejectedConfirmText: { color: colors.red, textAlign: 'center' },
   confirmHint: {
     color: colors.textSecondary, fontSize: typography.sizes.sm,
     textAlign: 'center', marginTop: spacing.xs, lineHeight: 18,
   },
   pendingBadge: {
-    alignSelf: 'flex-start', marginTop: spacing.xs, backgroundColor: '#FFF4D6',
+    alignSelf: 'flex-start', marginTop: spacing.xs, backgroundColor: colors.pendingTint,
     borderRadius: borderRadius.sm, paddingHorizontal: spacing.sm, paddingVertical: 2,
   },
-  pendingBadgeText: { color: '#8A5A00', fontSize: typography.sizes.xs, fontWeight: '700' },
-  rejectedBadge: { backgroundColor: '#FFF0EE' },
+  pendingBadgeText: { color: colors.pendingText, fontSize: typography.sizes.xs, fontWeight: '700' },
+  rejectedBadge: { backgroundColor: colors.errorTint },
   rejectedBadgeText: { color: colors.red },
   registerButton: {
     backgroundColor: colors.blue, borderRadius: borderRadius.md,
@@ -528,10 +528,10 @@ const styles = StyleSheet.create({
   buttonDisabled: { opacity: 0.6 },
   registerButtonText: { color: colors.white, fontSize: typography.sizes.md, fontWeight: '700' },
   secondaryButton: {
-    borderWidth: 1, borderColor: colors.blue, borderRadius: borderRadius.md,
+    borderWidth: 1, borderColor: colors.accent, borderRadius: borderRadius.md,
     paddingVertical: spacing.md, alignItems: 'center', marginTop: spacing.sm,
   },
-  secondaryButtonText: { color: colors.blue, fontSize: typography.sizes.sm, fontWeight: '700' },
+  secondaryButtonText: { color: colors.accent, fontSize: typography.sizes.sm, fontWeight: '700' },
   closeButton: {
     borderRadius: borderRadius.md, paddingVertical: spacing.md,
     alignItems: 'center', marginTop: spacing.sm,

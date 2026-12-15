@@ -314,7 +314,7 @@ const AdminEventsScreen = ({ navigation }) => {
         </ScrollView>
       ) : loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : (
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
@@ -343,7 +343,7 @@ const AdminEventsScreen = ({ navigation }) => {
                 </View>
 
                 {deletingId === event.id ? (
-                  <ActivityIndicator style={styles.cardSpinner} color={colors.blue} />
+                  <ActivityIndicator style={styles.cardSpinner} color={colors.accent} />
                 ) : (
                   <View style={styles.eventCardActions}>
                     <TouchableOpacity onPress={() => openEditForm(event)}>
@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontSize: typography.sizes.lg, fontWeight: '700', color: colors.textPrimary, marginBottom: spacing.sm },
   emptyText: { fontSize: typography.sizes.sm, color: colors.textSecondary, textAlign: 'center' },
   eventCard: {
-    backgroundColor: colors.white, borderRadius: borderRadius.lg,
+    backgroundColor: colors.surface, borderRadius: borderRadius.lg,
     padding: spacing.md, marginBottom: spacing.md,
     borderWidth: 1, borderColor: colors.border,
   },
@@ -410,13 +410,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.blue + '18', borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.sm, paddingVertical: 2,
   },
-  categoryTagText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  categoryTagText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   eventCardActions: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.lg,
     marginTop: spacing.md, paddingTop: spacing.md,
     borderTopWidth: 1, borderTopColor: colors.border,
   },
-  editLink: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  editLink: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   deleteLink: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.red },
   cardSpinner: {
     marginTop: spacing.md, paddingTop: spacing.md,
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md, paddingVertical: spacing.md,
     fontSize: typography.sizes.sm, color: colors.textPrimary,
-    marginBottom: spacing.lg, backgroundColor: colors.white,
+    marginBottom: spacing.lg, backgroundColor: colors.surface,
   },
   textArea: { minHeight: 80, textAlignVertical: 'top' },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.lg },
@@ -444,7 +444,7 @@ const styles = StyleSheet.create({
   checkbox: {
     width: 22, height: 22, borderRadius: borderRadius.sm,
     borderWidth: 1, borderColor: colors.border,
-    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.white,
+    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface,
   },
   checkboxChecked: { backgroundColor: colors.blue, borderColor: colors.blue },
   checkboxTick: { color: colors.white, fontSize: typography.sizes.sm, fontWeight: '700' },

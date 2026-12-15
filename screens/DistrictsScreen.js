@@ -508,7 +508,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.lg,
   },
   districtItem: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.md,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
@@ -577,7 +577,7 @@ const styles = StyleSheet.create({
   },
   boardCell: {
     width: '47%',
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.md,
     padding: spacing.sm,
     borderWidth: 1,
@@ -606,7 +606,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     paddingHorizontal: 0,
     borderBottomWidth: 1,
-    borderBottomColor: colors.lightBlue,
+    borderBottomColor: colors.accent,
   },
   congregationItem: {
     paddingVertical: 8,
@@ -625,7 +625,7 @@ const styles = StyleSheet.create({
   },
   assemblyName: {
     fontSize: typography.sizes.sm,
-    color: colors.blue,
+    color: colors.accent,
     fontWeight: '600',
   },
   pastorText: {

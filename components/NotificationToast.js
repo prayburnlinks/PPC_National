@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   card: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: 14,
     padding: spacing.md,
     flexDirection: 'row',

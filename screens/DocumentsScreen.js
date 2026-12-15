@@ -227,7 +227,7 @@ const DocumentsScreen = ({ navigation }) => {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
           <Text style={styles.loadingText}>Loading documents...</Text>
         </View>
       ) : documents.length === 0 ? (
@@ -365,7 +365,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md, paddingVertical: spacing.md,
     fontSize: typography.sizes.sm, color: colors.textPrimary,
-    marginBottom: spacing.lg, backgroundColor: colors.white,
+    marginBottom: spacing.lg, backgroundColor: colors.surface,
   },
   textArea: { minHeight: 80, textAlignVertical: 'top' },
   saveButton: {
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
   buttonDisabled: { opacity: 0.6 },
   saveButtonText: { color: colors.white, fontSize: typography.sizes.md, fontWeight: '700' },
   filterBar: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
     maxHeight: 52,
@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
   emptyText: { fontSize: typography.sizes.sm, color: colors.textSecondary, textAlign: 'center' },
   list: { padding: spacing.lg },
   docCard: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     padding: spacing.md,
     marginBottom: spacing.md,
@@ -455,7 +455,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 2,
   },
-  metaTagText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  metaTagText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   docSize: { fontSize: typography.sizes.xs, color: colors.textSecondary },
   dlBtn: {
     width: 40, height: 40, borderRadius: borderRadius.md,
@@ -468,8 +468,8 @@ const styles = StyleSheet.create({
     flex: 1, minHeight: 44, borderRadius: borderRadius.md,
     alignItems: 'center', justifyContent: 'center',
   },
-  viewBtn: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.blue },
-  viewBtnText: { color: colors.blue, fontSize: typography.sizes.base, fontWeight: '700' },
+  viewBtn: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.accent },
+  viewBtnText: { color: colors.accent, fontSize: typography.sizes.base, fontWeight: '700' },
   downloadBtn: { backgroundColor: colors.blue },
   downloadBtnText: { color: colors.white, fontSize: typography.sizes.base, fontWeight: '700' },
 });

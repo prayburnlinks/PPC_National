@@ -61,7 +61,7 @@ const NotificationsScreen = ({ navigation }) => {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : notifications.length === 0 ? (
         <View style={styles.emptyContainer}>
@@ -120,15 +120,15 @@ const styles = StyleSheet.create({
   emptyText: { fontSize: typography.sizes.base, color: colors.textSecondary, textAlign: 'center' },
   list: { padding: spacing.lg },
   notifCard: {
-    backgroundColor: colors.white, borderRadius: borderRadius.lg,
+    backgroundColor: colors.surface, borderRadius: borderRadius.lg,
     padding: spacing.md, marginBottom: spacing.md,
     flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md,
     borderWidth: 1, borderColor: colors.border,
   },
-  notifCardUnread: { borderColor: colors.blue, backgroundColor: colors.surfaceLight },
+  notifCardUnread: { borderColor: colors.accent, backgroundColor: colors.surfaceLight },
   notifIconBox: {
     width: 40, height: 40, borderRadius: borderRadius.md,
-    backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center',
   },
   notifIcon: { fontSize: typography.sizes.lg },
   notifInfo: { flex: 1 },

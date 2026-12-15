@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxxl,
   },
   card: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     paddingHorizontal: spacing.lg,
@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
     paddingVertical: Platform.OS === 'ios' ? spacing.md : spacing.sm,
     fontSize: typography.sizes.base,
     color: colors.textPrimary,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   passwordWrapper: {
     flexDirection: 'row',
@@ -356,7 +356,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   passwordInput: {
     flex: 1,
@@ -376,7 +376,7 @@ const styles = StyleSheet.create({
   },
   forgotLink: {
     fontSize: typography.sizes.sm,
-    color: colors.blue,
+    color: colors.accent,
     fontWeight: '600',
   },
   loginButton: {
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
   },
   signupLink: {
     fontSize: typography.sizes.sm,
-    color: colors.blue,
+    color: colors.accent,
     fontWeight: '700',
   },
   visitorButton: {
@@ -436,7 +436,7 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   footer: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.xxxl,
@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
   },
   modalCard: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
     padding: spacing.xl,
     width: '100%',

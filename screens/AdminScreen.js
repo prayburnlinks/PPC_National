@@ -293,7 +293,7 @@ const AdminScreen = ({ navigation, route }) => {
     confirmed: { label: 'Registered', color: colors.green },
     approved: { label: 'Paid ✓', color: colors.green },
     awaiting_payment: { label: 'Awaiting Payment', color: '#E67E22' },
-    payment_submitted: { label: 'Under Review', color: colors.blue },
+    payment_submitted: { label: 'Under Review', color: colors.accent },
     rejected: { label: 'Rejected', color: colors.red },
   };
 
@@ -331,7 +331,7 @@ const AdminScreen = ({ navigation, route }) => {
   const roleColor = (role) => {
     if (role === ROLES.ADMIN) return colors.red;
     if (role === ROLES.LEADER) return colors.blue;
-    return colors.textSecondary;
+    return colors.roleMember;
   };
 
   return (
@@ -375,12 +375,12 @@ const AdminScreen = ({ navigation, route }) => {
       {/* Content */}
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : activeTab === 'Pending' ? (
         <ScrollView
           contentContainerStyle={[styles.list, { paddingBottom: spacing.xxxl + insets.bottom }]}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.blue]} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.accent]} />}
           showsVerticalScrollIndicator={false}
         >
           {pendingUsers.length === 0 ? (
@@ -431,7 +431,7 @@ const AdminScreen = ({ navigation, route }) => {
                 </View>
 
                 {processingUids.includes(user.uid) ? (
-                  <ActivityIndicator style={styles.spinner} color={colors.blue} />
+                  <ActivityIndicator style={styles.spinner} color={colors.accent} />
                 ) : (
                   <View style={styles.actions}>
                     <TouchableOpacity
@@ -455,7 +455,7 @@ const AdminScreen = ({ navigation, route }) => {
       ) : activeTab === 'Payments' ? (
         <ScrollView
           contentContainerStyle={[styles.list, { paddingBottom: spacing.xxxl + insets.bottom }]}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.blue]} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.accent]} />}
           showsVerticalScrollIndicator={false}
         >
           {pendingEventPayments.length === 0 ? (
@@ -476,8 +476,8 @@ const AdminScreen = ({ navigation, route }) => {
                   <View style={styles.cardInfo}>
                     <Text style={styles.userName}>{registration.userName}</Text>
                     <Text style={styles.userEmail}>{registration.eventName}</Text>
-                    <View style={[styles.rolePill, { borderColor: colors.blue }]}>
-                      <Text style={[styles.rolePillText, { color: colors.blue }]}>
+                    <View style={[styles.rolePill, { borderColor: colors.accent }]}>
+                      <Text style={[styles.rolePillText, { color: colors.accent }]}>
                         {registration.mimeType?.includes('pdf') ? '📄 PDF' : '🖼 Image'}
                       </Text>
                     </View>
@@ -527,7 +527,7 @@ const AdminScreen = ({ navigation, route }) => {
                     You registered {registration.userName}, so another leader or an admin needs to review this payment.
                   </Text>
                 ) : processingRegistrationIds.includes(registration.id) ? (
-                  <ActivityIndicator style={styles.spinner} color={colors.blue} />
+                  <ActivityIndicator style={styles.spinner} color={colors.accent} />
                 ) : (
                   <View style={styles.actions}>
                     <TouchableOpacity
@@ -551,7 +551,7 @@ const AdminScreen = ({ navigation, route }) => {
       ) : activeTab === 'Merch Orders' ? (
         <ScrollView
           contentContainerStyle={[styles.list, { paddingBottom: spacing.xxxl + insets.bottom }]}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.blue]} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.accent]} />}
           showsVerticalScrollIndicator={false}
         >
           {pendingMerchOrders.length === 0 ? (
@@ -572,8 +572,8 @@ const AdminScreen = ({ navigation, route }) => {
                   <View style={styles.cardInfo}>
                     <Text style={styles.userName}>{order.userName}</Text>
                     <Text style={styles.userEmail}>{order.itemName}</Text>
-                    <View style={[styles.rolePill, { borderColor: colors.blue }]}>
-                      <Text style={[styles.rolePillText, { color: colors.blue }]}>
+                    <View style={[styles.rolePill, { borderColor: colors.accent }]}>
+                      <Text style={[styles.rolePillText, { color: colors.accent }]}>
                         {order.size ? `Size ${order.size} · ` : ''}Qty {order.quantity}
                       </Text>
                     </View>
@@ -607,7 +607,7 @@ const AdminScreen = ({ navigation, route }) => {
                 </TouchableOpacity>
 
                 {processingOrderIds.includes(order.id) ? (
-                  <ActivityIndicator style={styles.spinner} color={colors.blue} />
+                  <ActivityIndicator style={styles.spinner} color={colors.accent} />
                 ) : (
                   <View style={styles.actions}>
                     <TouchableOpacity
@@ -631,7 +631,7 @@ const AdminScreen = ({ navigation, route }) => {
       ) : activeTab === 'Reported' ? (
         <ScrollView
           contentContainerStyle={[styles.list, { paddingBottom: spacing.xxxl + insets.bottom }]}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.blue]} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.accent]} />}
           showsVerticalScrollIndicator={false}
         >
           {contentReports.length === 0 ? (
@@ -656,7 +656,7 @@ const AdminScreen = ({ navigation, route }) => {
                     Reported {report.createdAt ? new Date(report.createdAt).toLocaleDateString() : ''}
                   </Text>
                   {busy ? (
-                    <ActivityIndicator style={styles.spinner} color={colors.blue} />
+                    <ActivityIndicator style={styles.spinner} color={colors.accent} />
                   ) : (
                     <View style={styles.actions}>
                       <TouchableOpacity
@@ -681,13 +681,13 @@ const AdminScreen = ({ navigation, route }) => {
       ) : activeTab === 'Users' ? (
         <ScrollView
           contentContainerStyle={[styles.list, { paddingBottom: spacing.xxxl + insets.bottom }]}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.blue]} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.accent]} />}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.roleCounts}>
             {[
-              { key: 'all', label: 'All', color: colors.textPrimary, count: approvedUsers.length },
+              { key: 'all', label: 'All', color: colors.roleAll, count: approvedUsers.length },
               ...[ROLES.ADMIN, ROLES.LEADER, ROLES.MEMBER].map(role => ({
                 key: role,
                 label: `${role.charAt(0).toUpperCase() + role.slice(1)}s`,
@@ -772,7 +772,7 @@ const AdminScreen = ({ navigation, route }) => {
       ) : activeTab === 'Events' ? (
         <ScrollView
           contentContainerStyle={[styles.list, { paddingBottom: spacing.xxxl + insets.bottom }]}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.blue]} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.accent]} />}
           showsVerticalScrollIndicator={false}
         >
           {eventGroups.length === 0 ? (
@@ -975,7 +975,7 @@ const AdminScreen = ({ navigation, route }) => {
                 </TouchableOpacity>
               );
             })}
-            {roleSubmitting && <ActivityIndicator color={colors.blue} style={{ marginBottom: spacing.md }} />}
+            {roleSubmitting && <ActivityIndicator color={colors.accent} style={{ marginBottom: spacing.md }} />}
             <TouchableOpacity style={styles.cancelBtn} onPress={() => setRoleTarget(null)} disabled={roleSubmitting}>
               <Text style={styles.cancelBtnText}>Cancel</Text>
             </TouchableOpacity>
@@ -1131,7 +1131,7 @@ const styles = StyleSheet.create({
   },
   tabs: {
     flexDirection: 'row',
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
@@ -1142,7 +1142,7 @@ const styles = StyleSheet.create({
   },
   tabActive: {
     borderBottomWidth: 2,
-    borderBottomColor: colors.blue,
+    borderBottomColor: colors.accent,
   },
   tabText: {
     fontSize: typography.sizes.xs,
@@ -1151,7 +1151,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   tabTextActive: {
-    color: colors.blue,
+    color: colors.accent,
   },
   center: {
     flex: 1,
@@ -1168,7 +1168,7 @@ const styles = StyleSheet.create({
   eventCount: {
     fontSize: typography.sizes.xs,
     fontWeight: '700',
-    color: colors.blue,
+    color: colors.accent,
     marginTop: 2,
   },
   eventChevron: {
@@ -1237,7 +1237,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   card: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     padding: spacing.lg,
     marginBottom: spacing.lg,
@@ -1263,7 +1263,7 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: typography.sizes.xl,
     fontWeight: '700',
-    color: colors.blue,
+    color: colors.accent,
   },
   cardInfo: {
     flex: 1,
@@ -1339,7 +1339,7 @@ const styles = StyleSheet.create({
   viewBtnText: {
     fontSize: typography.sizes.sm,
     fontWeight: '600',
-    color: colors.blue,
+    color: colors.accent,
   },
   modalOverlay: {
     flex: 1,
@@ -1353,13 +1353,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderRadius: borderRadius.md,
     borderWidth: 1,
-    borderColor: colors.blue,
+    borderColor: colors.accent,
     alignItems: 'center',
   },
   changeRoleBtnText: {
     fontSize: typography.sizes.sm,
     fontWeight: '700',
-    color: colors.blue,
+    color: colors.accent,
   },
   roleOption: {
     paddingVertical: spacing.md,
@@ -1373,7 +1373,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   rejectModalBox: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     width: '100%',
     padding: spacing.lg,
@@ -1423,7 +1423,7 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   modalBox: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     width: '100%',
     maxHeight: '80%',
@@ -1488,8 +1488,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     borderRadius: borderRadius.md,
     borderWidth: 1,
-    borderColor: '#FFD4C9',
-    backgroundColor: '#FFF0EE',
+    borderColor: colors.errorBorder,
+    backgroundColor: colors.errorTint,
     alignItems: 'center',
   },
   rejectBtnText: {

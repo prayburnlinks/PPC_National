@@ -18,10 +18,10 @@ import { useUser } from '../context/UserContext';
 import { getUserMerchOrders, submitOrderPayment } from '../services/merchService';
 
 const STATUS_STYLES = {
-  awaiting_payment: { bg: '#FFFBEB', color: colors.gold, label: 'Awaiting Payment' },
-  payment_submitted: { bg: '#FFFBEB', color: colors.gold, label: 'Under Review' },
-  approved: { bg: '#F0FBF6', color: colors.green, label: 'Approved' },
-  rejected: { bg: '#FFF0EE', color: colors.red, label: 'Rejected' },
+  awaiting_payment: { bg: colors.warningTint, color: colors.gold, label: 'Awaiting Payment' },
+  payment_submitted: { bg: colors.warningTint, color: colors.gold, label: 'Under Review' },
+  approved: { bg: colors.successTint, color: colors.green, label: 'Approved' },
+  rejected: { bg: colors.errorTint, color: colors.red, label: 'Rejected' },
 };
 
 const MyOrdersScreen = ({ navigation }) => {
@@ -75,7 +75,7 @@ const MyOrdersScreen = ({ navigation }) => {
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.blue} />
+          <ActivityIndicator size="large" color={colors.accent} />
         </View>
       ) : (
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontSize: typography.sizes.lg, fontWeight: '700', color: colors.textPrimary, marginBottom: spacing.sm },
   emptyText: { fontSize: typography.sizes.sm, color: colors.textSecondary, textAlign: 'center', paddingHorizontal: spacing.xl },
   orderCard: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     padding: spacing.md,
     marginBottom: spacing.md,
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceLight, borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.sm, paddingVertical: 2,
   },
-  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.blue },
+  copyButtonText: { fontSize: typography.sizes.xs, fontWeight: '700', color: colors.accent },
   uploadBtn: {
     backgroundColor: colors.blue, borderRadius: borderRadius.md,
     paddingVertical: spacing.sm, alignItems: 'center', marginTop: spacing.sm,

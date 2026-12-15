@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   card: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     padding: spacing.lg,
     marginBottom: spacing.md,
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
   photoInitials: {
     fontSize: typography.sizes.xl,
     fontWeight: '700',
-    color: colors.blue,
+    color: colors.accent,
   },
   info: {
     flex: 1,

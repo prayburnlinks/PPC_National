@@ -244,7 +244,7 @@ const AdminBroadcastScreen = ({ navigation }) => {
 
         <Text style={styles.sectionTitle}>Recent Announcements</Text>
         {loadingRecent ? (
-          <ActivityIndicator style={styles.recentSpinner} color={colors.blue} />
+          <ActivityIndicator style={styles.recentSpinner} color={colors.accent} />
         ) : recent.length === 0 ? (
           <Text style={styles.emptyText}>Nothing sent yet.</Text>
         ) : (
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md, paddingVertical: spacing.md,
     fontSize: typography.sizes.sm, color: colors.textPrimary,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   textArea: { minHeight: 100, textAlignVertical: 'top' },
   counter: { fontSize: typography.sizes.xs, color: colors.textTertiary, textAlign: 'right', marginTop: spacing.xs, marginBottom: spacing.lg },
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
   chip: {
     borderWidth: 1, borderColor: colors.border, borderRadius: borderRadius.full,
     paddingHorizontal: spacing.md, paddingVertical: spacing.sm,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   chipSelected: { backgroundColor: colors.blue, borderColor: colors.blue },
   chipText: { fontSize: typography.sizes.sm, fontWeight: '600', color: colors.textPrimary },
@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   recentSpinner: { marginTop: spacing.lg },
   emptyText: { fontSize: typography.sizes.sm, color: colors.textSecondary },
   recentCard: {
-    backgroundColor: colors.white, borderRadius: borderRadius.lg,
+    backgroundColor: colors.surface, borderRadius: borderRadius.lg,
     padding: spacing.md, marginBottom: spacing.md,
     borderWidth: 1, borderColor: colors.border,
   },
